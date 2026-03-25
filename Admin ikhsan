@@ -1,0 +1,86 @@
+--// ADMIN IKHSAN (NO COMMAND • NO VISUAL) //--
+
+local AdminIkhsan = {}
+
+local jailed = {}
+
+-- Jail (tanpa box, hanya lock posisi)
+function AdminIkhsan.Jail(target)
+    if target.Character and target.Character:FindFirstChild("HumanoidRootPart") then
+        local root = target.Character.HumanoidRootPart
+
+        jailed[target] = root.Position
+
+        root.Anchored = true
+    end
+end
+
+-- Unjail
+function AdminIkhsan.Unjail(target)
+    if target.Character and target.Character:FindFirstChild("HumanoidRootPart") then
+        target.Character.HumanoidRootPart.Anchored = false
+        jailed[target] = nil
+    end
+end
+
+-- Freeze (sama seperti jail tapi tanpa simpan posisi)
+function AdminIkhsan.Freeze(target)
+    if target.Character and target.Character:FindFirstChild("HumanoidRootPart") then
+        target.Character.HumanoidRootPart.Anchored = true
+    end
+end
+
+-- Unfreeze
+function AdminIkhsan.Unfreeze(target)
+    if target.Character and target.Character:FindFirstChild("HumanoidRootPart") then
+        target.Character.HumanoidRootPart.Anchored = false
+    end
+end
+
+-- Kick
+function AdminIkhsan.Kick(target)
+    target:Kick("Kamu telah di-kick oleh Admin Ikhsan!")
+end
+
+-- Ban (session only)
+local banned = {}
+
+function AdminIkhsan.Ban(target)
+    banned[target.UserId] = true
+    target:Kick("Kamu telah di-ban oleh Admin Ikhsan!")
+end
+
+-- Auto kick jika join lagi
+game.Players.PlayerAdded:Connect(function(player)
+    if banned[player.UserId] then
+        player:Kick("Masih dalam status ban!")
+    end
+end)
+
+-- Fly (tanpa efek visual)
+function AdminIkhsan.Fly(target)
+    if target.Character and target.Character:FindFirstChild("Humanoid") then
+        target.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Physics)
+    end
+end
+
+-- Black Hole (tanpa part, hanya tarik player lain ke posisi)
+function AdminIkhsan.BlackHole(position)
+    for _, player in pairs(game.Players:GetPlayers()) do
+        if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+            player.Character.HumanoidRootPart.CFrame = CFrame.new(position)
+        end
+    end
+end
+
+-- Ring (tanpa part, hanya muter player)
+function AdminIkhsan.Ring(target)
+    if target.Character and target.Character:FindFirstChild("HumanoidRootPart") then
+        for i = 1, 20 do
+            target.Character.HumanoidRootPart.CFrame *= CFrame.Angles(0, math.rad(18), 0)
+            task.wait(0.05)
+        end
+    end
+end
+
+return AdminIkhsan
