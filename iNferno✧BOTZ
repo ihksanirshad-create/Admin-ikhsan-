@@ -1,0 +1,53 @@
+--[[ 
+    Script Name: iNferno✧BOTZ 
+    Description: Basic Admin Commands for Educational Purposes
+]]
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local Character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+
+local prefix = "!" -- Contoh: !fly
+
+-- Fungsi Dasar: Fly
+local flying = false
+local function toggleFly()
+    flying = not flying
+    if flying then
+        print("iNferno✧BOTZ: Flying Enabled")
+        -- Logika BodyVelocity akan diletakkan di sini
+    else
+        print("iNferno✧BOTZ: Flying Disabled")
+    end
+end
+
+-- Fungsi Dasar: View (Mengikuti Kamera ke Player Lain)
+local function viewPlayer(targetName)
+    for _, p in pairs(Players:GetPlayers()) do
+        if string.sub(p.Name:lower(), 1, #targetName) == targetName:lower() then
+            workspace.CurrentCamera.CameraSubject = p.Character.Humanoid
+            print("iNferno✧BOTZ: Viewing " .. p.Name)
+        end
+    end
+end
+
+-- Fungsi Dasar: Unview
+local function unview()
+    workspace.CurrentCamera.CameraSubject = LocalPlayer.Character.Humanoid
+    print("iNferno✧BOTZ: Camera Reset")
+end
+
+-- Listener Chat Command
+LocalPlayer.Chatted:Connect(function(msg)
+    local args = string.split(msg:lower(), " ")
+    
+    if args[1] == prefix .. "fly" then
+        toggleFly()
+    elseif args[1] == prefix .. "view" and args[2] then
+        viewPlayer(args[2])
+    elseif args[1] == prefix .. "unview" then
+        unview()
+    elseif args[1] == prefix .. "info" then
+        print("iNferno✧BOTZ Active. Commands: !fly, !view [name], !unview")
+    end
+end)
