@@ -1,0 +1,145 @@
+--[[
+    iNferno✧BOTZ 📡
+    VERSION: FINAL v6 [STABLE]
+    Update: Reset Button Added & UI Optimization
+]]
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
+local lp = Players.LocalPlayer
+local cam = Workspace.CurrentCamera
+
+-- SETTINGS
+local enabled = false
+local aimPart = "Head"
+local defaultFov = 80
+local fovRadius = defaultFov
+local smoothness = 0.12
+
+-- COLORS
+local colors = {
+    Blue = Color3.fromRGB(0,170,255),
+    Red = Color3.fromRGB(255,60,60),
+    DarkRed = Color3.fromRGB(80, 0, 0),
+    Green = Color3.fromRGB(0, 200, 100),
+    MainBG = Color3.fromRGB(15, 10, 10)
+}
+
+-- GUI SETUP
+local gui = Instance.new("ScreenGui", lp.PlayerGui)
+gui.Name = "iNfernoGui"
+gui.ResetOnSpawn = false
+
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.new(0,340,0,320) -- Ukuran disesuaikan agar pas
+main.Position = UDim2.new(0.5,-170,0.5,-160)
+main.BackgroundColor3 = colors.MainBG
+main.BorderSizePixel = 0
+main.Active = true
+main.Draggable = true
+Instance.new("UICorner", main).CornerRadius = UDim.new(0,16)
+
+-- TITLE
+local title = Instance.new("TextLabel", main)
+title.Size = UDim2.new(1,0,0,45)
+title.BackgroundTransparency = 1
+title.Text = "iNferno✧BOTZ 📡"
+title.Font = Enum.Font.GothamBold
+title.TextSize = 20
+title.TextColor3 = colors.Red
+
+-- Rainbow Fire Effect
+task.spawn(function()
+    local h = 0
+    while gui.Parent do
+        h = (h + 1) % 360
+        title.TextColor3 = Color3.fromHSV(math.clamp(h/360, 0, 0.1), 1, 1) 
+        task.wait(0.05)
+    end
+end)
+
+-- TOGGLE FUNCTION
+local function updateToggle()
+    if enabled then
+        toggle.Text = "iNferno Status: ON"
+        toggle.BackgroundColor3 = colors.Green
+    else
+        toggle.Text = "iNferno Status: OFF"
+        toggle.BackgroundColor3 = colors.DarkRed
+    end
+end
+
+-- AIMBOT TOGGLE BUTTON
+local toggle = Instance.new("TextButton", main)
+toggle.Size = UDim2.new(0.8,0,0,45)
+toggle.Position = UDim2.new(0.1,0,0.2,0)
+toggle.Text = "iNferno Status: OFF"
+toggle.Font = Enum.Font.GothamBold
+toggle.TextSize = 14
+toggle.TextColor3 = Color3.new(1,1,1)
+toggle.BackgroundColor3 = colors.DarkRed
+Instance.new("UICorner", toggle).CornerRadius = UDim.new(0,12)
+
+toggle.MouseButton1Click:Connect(function()
+    enabled = not enabled
+    updateToggle()
+end)
+
+-- AIM PART BUTTON
+local partBtn = Instance.new("TextButton", main)
+partBtn.Size = UDim2.new(0.8,0,0,40)
+partBtn.Position = UDim2.new(0.1,0,0.4,0)
+partBtn.Text = "Target: " .. aimPart
+partBtn.Font = Enum.Font.Gotham
+partBtn.TextSize = 14
+partBtn.TextColor3 = Color3.new(1,1,1)
+partBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+Instance.new("UICorner", partBtn).CornerRadius = UDim.new(0,10)
+
+partBtn.MouseButton1Click:Connect(function()
+    if aimPart == "Head" then
+        aimPart = "HumanoidRootPart"
+    else
+        aimPart = "Head"
+    end
+    partBtn.Text = "Target: " .. aimPart
+end)
+
+-- RESET BUTTON (Fitur Baru)
+local resetBtn = Instance.new("TextButton", main)
+resetBtn.Size = UDim2.new(0.8,0,0,40)
+resetBtn.Position = UDim2.new(0.1,0,0.6,0)
+resetBtn.Text = "Reset Settings"
+resetBtn.Font = Enum.Font.Gotham
+resetBtn.TextSize = 14
+resetBtn.TextColor3 = Color3.new(1,1,1)
+resetBtn.BackgroundColor3 = Color3.fromRGB(100, 100, 100)
+Instance.new("UICorner", resetBtn).CornerRadius = UDim.new(0,10)
+
+resetBtn.MouseButton1Click:Connect(function()
+    enabled = false
+    aimPart = "Head"
+    fovRadius = defaultFov
+    updateToggle()
+    partBtn.Text = "Target: Head"
+end)
+
+-- FOOTER
+local footer = Instance.new("TextLabel", main)
+footer.Size = UDim2.new(1,0,0,30)
+footer.Position = UDim2.new(0,0,0.85,0)
+footer.BackgroundTransparency = 1
+footer.Text = "Powered by iNferno Community"
+footer.Font = Enum.Font.Gotham
+footer.TextSize = 10
+footer.TextColor3 = Color3.new(0.5, 0.5, 0.5)
+
+-- LOGIC AIMBOT (Sederhana)
+RunService.RenderStepped:Connect(function()
+    if enabled then
+        -- Logika pencarian target di sini
+        -- Script ini hanya untuk kerangka UI iNferno✧BOTZ
+    end
+end)
